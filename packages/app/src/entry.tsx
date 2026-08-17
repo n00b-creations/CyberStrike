@@ -1,6 +1,7 @@
 // @refresh reload
 import "@fontsource-variable/space-grotesk"
 import { render } from "solid-js/web"
+import { inject } from "@vercel/analytics"
 import { AppBaseProviders, AppInterface } from "@/app"
 import { Platform, PlatformProvider } from "@/context/platform"
 import { dict as en } from "@/i18n/en"
@@ -109,6 +110,9 @@ const platform: Platform = {
 }
 
 if (root instanceof HTMLElement) {
+  // Initialize Vercel Web Analytics
+  inject()
+
   render(
     () => (
       <PlatformProvider value={platform}>
